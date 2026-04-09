@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Manufacturing Scheduler</title>
+    <meta name="description" content="AI-powered tool to optimize manufacturing production schedules, identify bottlenecks, and suggest improvements.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ── Header ───────────────────────────────────── -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-logo">
+                <span class="logo-icon">⚙️</span>
+                <div>
+                    <h1>Smart Manufacturing Scheduler</h1>
+                    <p>AI-powered production optimization</p>
+                </div>
+            </div>
+            <div class="header-badge">Powered by Gemini AI</div>
+        </div>
+    </header>
+
+    <!-- ── Main Layout ───────────────────────────────── -->
+    <main class="main-layout">
+
+        <!-- Input Panel -->
+        <aside class="input-panel">
+            <div class="panel-title">
+                <span>📋</span> Production Inputs
+            </div>
+
+            <form id="schedule-form">
+                <div class="form-group">
+                    <label for="product">Product Name</label>
+                    <input type="text" id="product" required placeholder="e.g., Electric Motors">
+                </div>
+                <div class="form-group">
+                    <label for="demand">Demand Quantity</label>
+                    <input type="number" id="demand" required min="1" placeholder="e.g., 5000">
+                </div>
+                <div class="form-group">
+                    <label for="deadline">Deadline</label>
+                    <input type="date" id="deadline" required>
+                </div>
+                <div class="form-group">
+                    <label for="machines">Number of Machines</label>
+                    <input type="number" id="machines" required min="1" placeholder="e.g., 10">
+                </div>
+                <div class="form-group">
+                    <label for="workers">Workers Available</label>
+                    <input type="number" id="workers" required min="1" placeholder="e.g., 40">
+                </div>
+                <div class="form-group">
+                    <label for="materials">Raw Material Status</label>
+                    <select id="materials" required>
+                        <option value="Available">✅ Available</option>
+                        <option value="Limited">⚠️ Limited</option>
+                        <option value="Delayed">🚫 Delayed</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" id="btn-generate" class="btn btn-primary">
+                        <span>🚀</span> Generate Schedule
+                    </button>
+                    <button type="button" id="btn-simulate" class="btn btn-warning">
+                        <span>⚡</span> Simulate Disruption
+                    </button>
+                </div>
+            </form>
+        </aside>
+
+        <!-- Output Panel -->
+        <section class="output-panel">
+
+            <!-- Idle state -->
+            <div id="idle-state" class="idle-placeholder">
+                <div class="idle-icon">🏭</div>
+                <h2>Ready to Optimize</h2>
+                <p>Fill in your production inputs and click <strong>Generate Schedule</strong> to get an AI-optimized manufacturing plan.</p>
+            </div>
+
+            <!-- Loading state -->
+            <div id="loading" class="loading-state hidden">
+                <div class="spinner-ring"></div>
+                <p id="loading-text">🤖 Connecting to AI...</p>
+            </div>
+
+            <!-- Error state -->
+            <div id="error-box" class="error-box hidden"></div>
+
+            <!-- Results -->
+            <div id="results" class="hidden">
+
+                <!-- Disruption Banner -->
+                <div id="disruption-banner" class="disruption-banner hidden">
+                    ⚡ Disruption Simulation Active — Schedule adjusted for machine breakdown &amp; material delays
+                </div>
+
+                <!-- ── Section 1: Schedule ───────────── -->
+                <div class="result-section">
+                    <div class="section-header sched-header">
+                        <span class="section-icon">📅</span>
+                        <div>
+                            <h2>Optimized Schedule</h2>
+                            <p>AI-generated production plan</p>
+                        </div>
+                    </div>
+
+                    <!-- Summary stats -->
+                    <div id="stats-row" class="stats-row"></div>
+
+                    <!-- Shifts table -->
+                    <div id="shifts-block" class="sub-block"></div>
+
+                    <!-- Machine allocation -->
+                    <div id="machines-block" class="sub-block"></div>
+
+                    <!-- Worker roles -->
+                    <div id="workers-block" class="sub-block"></div>
+                </div>
+
+                <!-- ── Section 2: Bottlenecks ─────────── -->
+                <div class="result-section">
+                    <div class="section-header bottle-header">
+                        <span class="section-icon">⚠️</span>
+                        <div>
+                            <h2>Bottlenecks Identified</h2>
+                            <p>Risk factors that may impact production</p>
+                        </div>
+                    </div>
+                    <div id="bottlenecks-block"></div>
+                </div>
+
+                <!-- ── Section 3: Suggestions ─────────── -->
+                <div class="result-section">
+                    <div class="section-header suggest-header">
+                        <span class="section-icon">💡</span>
+                        <div>
+                            <h2>Optimization Suggestions</h2>
+                            <p>Actions to improve efficiency</p>
+                        </div>
+                    </div>
+                    <div id="suggestions-block"></div>
+                </div>
+
+            </div><!-- /results -->
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
